@@ -1,0 +1,43 @@
+<section class="hero mat-elevation-z1">
+  <div>
+    <h1>Hola, {{ user()?.name || user()?.email }}</h1>
+    @if (user()?.username) {
+      <p class="github-handle">GitHub: &#64;{{ user()?.username }}</p>
+    }
+    <p class="lead">
+      Sistema de Buses Inteligentes — Seguridad y Operaciones unificadas.
+    </p>
+    <mat-chip-set class="chips" aria-label="Roles">
+      @for (r of roles(); track r) {
+        <mat-chip>{{ r }}</mat-chip>
+      } @empty {
+        <mat-chip>Ciudadano (por defecto)</mat-chip>
+      }
+    </mat-chip-set>
+  </div>
+  <mat-icon class="hero-icon">directions_bus</mat-icon>
+</section>
+
+<h3 class="section-title"><mat-icon>security</mat-icon> Seguridad</h3>
+<div class="grid">
+  @for (tile of securityTiles; track tile.route) {
+    <mat-card class="tile" [routerLink]="tile.route">
+      <mat-icon>{{ tile.icon }}</mat-icon>
+      <h2>{{ tile.label }}</h2>
+      <p>{{ tile.description }}</p>
+      <button mat-stroked-button color="primary" [routerLink]="tile.route">Abrir</button>
+    </mat-card>
+  }
+</div>
+
+<h3 class="section-title"><mat-icon>directions_bus</mat-icon> Operaciones</h3>
+<div class="grid">
+  @for (tile of negocioTiles; track tile.route) {
+    <mat-card class="tile" [routerLink]="tile.route">
+      <mat-icon>{{ tile.icon }}</mat-icon>
+      <h2>{{ tile.label }}</h2>
+      <p>{{ tile.description }}</p>
+      <button mat-stroked-button color="primary" [routerLink]="tile.route">Abrir</button>
+    </mat-card>
+  }
+</div>

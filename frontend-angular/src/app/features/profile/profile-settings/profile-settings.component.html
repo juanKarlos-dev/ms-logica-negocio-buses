@@ -1,0 +1,64 @@
+<h1 class="title">Perfil y seguridad</h1>
+
+@if (loadingUser()) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+}
+
+<mat-card class="block">
+  <h2>Cuenta</h2>
+  <mat-divider />
+  <mat-list>
+    <mat-list-item>
+      <span matListItemTitle>Correo</span>
+      <span matListItemLine>{{ userRecord()?.email ?? payload()?.email }}</span>
+    </mat-list-item>
+    <mat-list-item>
+      <span matListItemTitle>Nombre</span>
+      <span matListItemLine>{{ userRecord()?.name ?? payload()?.name }}</span>
+    </mat-list-item>
+    <mat-list-item>
+      <span matListItemTitle>Apellido</span>
+      <span matListItemLine>{{ userRecord()?.lastname || '—' }}</span>
+    </mat-list-item>
+    @if (payload()?.username) {
+      <mat-list-item>
+        <span matListItemTitle>Usuario GitHub</span>
+        <span matListItemLine>&#64;{{ payload()?.username }}</span>
+      </mat-list-item>
+    }
+    <mat-list-item>
+      <span matListItemTitle>Estado</span>
+      <span matListItemLine>{{ estadoLabel() }}</span>
+    </mat-list-item>
+    <mat-list-item class="roles-item">
+      <span matListItemTitle>Roles asignados</span>
+      <div matListItemLine class="roles-container">
+        <mat-chip-set>
+          @for (role of roles(); track role) {
+            <mat-chip class="role-chip">{{ role }}</mat-chip>
+          } @empty {
+            <span class="no-roles">Sin roles asignados</span>
+          }
+        </mat-chip-set>
+      </div>
+    </mat-list-item>
+  </mat-list>
+  <mat-divider />
+  <p class="muted"><a routerLink="/dashboard">Volver al panel</a></p>
+</mat-card>
+
+<mat-card class="block">
+  <h2>Proveedores OAuth</h2>
+  <p class="muted">
+    El backend solo permite desvincular si la cuenta tiene contraseña local. Los errores del servidor se muestran en
+    notificación.
+  </p>
+  <div class="row">
+    <button mat-stroked-button color="primary" type="button" (click)="unlinkGoogle()" [disabled]="busy">
+      Desvincular Google
+    </button>
+    <button mat-stroked-button color="primary" type="button" (click)="unlinkGithub()" [disabled]="busy">
+      Desvincular GitHub
+    </button>
+  </div>
+</mat-card>
